@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Sucht einen Begriff in beiden Büchern und zeigt Buch, gedruckte Seite und Kontext.
+"""Sucht einen Begriff in allen Büchern und zeigt Buch, gedruckte Seite und Kontext.
 
 Aufruf:  python3 werkzeuge/suche.py Belegzellen
          python3 werkzeuge/suche.py "Magen.*pförtner"      (regulärer Ausdruck)
          python3 werkzeuge/suche.py --seite "MKK S. 354"   (ganze Seite anzeigen)
+         python3 werkzeuge/suche.py --seite "i-care KL S. 474"
 
 Voraussetzung: einmal  python3 werkzeuge/texte_erzeugen.py  ausgeführt.
 Silbentrennungen am Zeilenende („Magen-\\npförtner“) werden vor der Suche zusammengefügt.
@@ -13,8 +14,8 @@ import re
 import sys
 
 TEXTE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "quellen", "_text")
-DATEIEN = ["i-care-seiten.txt", "mkk-seiten.txt"]
-KOPF = re.compile(r"^===== (i-care|MKK) S\. (\d+)[^=]*=====$", re.M)
+DATEIEN = ["i-care-seiten.txt", "mkk-seiten.txt", "i-care-kl-seiten.txt"]
+KOPF = re.compile(r"^===== (i-care KL|i-care|MKK) S\. (\d+)[^=]*=====$", re.M)
 
 
 def seiten():
@@ -36,7 +37,7 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     if sys.argv[1] == "--seite":
-        buch, seite = re.match(r"(i-care|MKK) S\. (\d+)", sys.argv[2]).groups()
+        buch, seite = re.match(r"(i-care KL|i-care|MKK) S\. (\d+)", sys.argv[2]).groups()
         for b, s, text in seiten():
             if b == buch and s == int(seite):
                 print(text)

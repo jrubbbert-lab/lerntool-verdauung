@@ -494,3 +494,88 @@ quelle: i-care S. 240
 deutsch: Magenschleimhautentzündung
 erklärung: Entzündung der Mukosa des Magens. Bei der Behandlung werden häufig Medikamente eingesetzt, die die Bildung der Salzsäure hemmen.
 quelle: i-care S. 209
+
+## Helicobacter pylori
+deutsch: Magenbakterium
+erklärung: Bakterium, das die Mukosa des Magens besiedeln kann. Es ist ein Risikofaktor für Magengeschwüre und das Magenkarzinom.
+quelle: i-care KL S. 435
+
+## Karzinom
+deutsch: bösartiger Tumor, Krebs
+erklärung: Bösartige Geschwulst, die z. B. von der Mukosa ausgeht und in umliegendes Gewebe einwachsen kann.
+quelle: i-care KL S. 435
+
+## Metastasen
+deutsch: Absiedelungen eines Tumors
+erklärung: Absiedelungen eines bösartigen Tumors an anderer Stelle im Körper, z. B. in Lymphknoten oder in der Leber.
+quelle: i-care S. 228; i-care KL S. 435
+
+## Biopsie
+deutsch: Entnahme einer Gewebeprobe
+erklärung: Das entnommene Gewebe wird unter dem Mikroskop untersucht, z. B. bei einer Gastroskopie.
+quelle: i-care KL S. 434–435
+
+## Gastroskopie
+deutsch: Magenspiegelung
+erklärung: Untersuchung von Ösophagus, Magen und Duodenum mit einem Endoskop. Dabei können Biopsien entnommen werden.
+quelle: i-care KL S. 435–436; i-care S. 204
+
+## Gastrektomie
+deutsch: operative Entfernung des Magens
+erklärung: Danach wird der Ösophagus mit dem Jejunum verbunden, damit die Nahrung weiter in den Darm gelangt.
+quelle: i-care KL S. 436
+
+## Morbus Crohn
+deutsch: chronisch-entzündliche Darmerkrankung
+erklärung: Entzündung, die alle Schichten der Darmwand erfasst und im ganzen Verdauungstrakt auftreten kann, meist im Ileum und Kolon.
+quelle: i-care KL S. 446
+
+## Colitis ulcerosa
+deutsch: chronisch-entzündliche Erkrankung von Kolon und Rektum
+erklärung: Die Entzündung betrifft nur die Mukosa und breitet sich vom Rektum aus im Kolon aus.
+quelle: i-care KL S. 446
+
+## Fistel
+deutsch: krankhafte Verbindung
+erklärung: Gang zwischen Darm und einem anderen Organ oder der Haut, z. B. bei Morbus Crohn.
+quelle: i-care KL S. 446–447
+
+## Stenose
+deutsch: Verengung
+erklärung: Einengung eines Hohlorgans, z. B. des Darms durch eine chronische Entzündung.
+quelle: i-care KL S. 446–447
+
+## Remission
+deutsch: beschwerdefreie Zeit
+erklärung: Phase einer chronischen Erkrankung, in der keine Krankheitszeichen bestehen.
+quelle: i-care KL S. 446
+
+## Leberinsuffizienz
+deutsch: eingeschränkte Leberfunktion
+erklärung: Die Leber kann ihre Aufgaben bei Bildung, Entgiftung und Ausscheidung nicht mehr ausreichend erfüllen.
+quelle: i-care KL S. 476
+
+## portale Hypertension
+deutsch: Pfortaderhochdruck
+erklärung: Erhöhter Druck in der Pfortader, z. B. weil das Blut bei einer Leberzirrhose nicht mehr ungehindert durch die Leber fließt.
+quelle: i-care KL S. 478
+
+## hepatische Enzephalopathie
+deutsch: Störung der Hirnfunktion bei Leberschaden
+erklärung: Giftige Stoffe wie Ammoniak werden nicht mehr ausreichend abgebaut und schädigen das Gehirn.
+quelle: i-care KL S. 482
+
+## Autodigestion
+deutsch: Selbstverdauung
+erklärung: Die Verdauungsenzyme werden schon im Pankreas aktiv und greifen das Organ an.
+quelle: i-care KL S. 492
+
+## Pankreasinsuffizienz
+deutsch: Funktionsverlust des Pankreas
+erklärung: Das Pankreas bildet nicht mehr genug Verdauungsenzyme (exokrin) oder Insulin (endokrin).
+quelle: i-care KL S. 494–495
+
+## Maldigestion
+deutsch: gestörte Aufspaltung der Nahrung
+erklärung: Die Nahrungsbestandteile werden nicht ausreichend gespalten, z. B. weil Enzyme des Pankreas fehlen.
+quelle: i-care KL S. 495

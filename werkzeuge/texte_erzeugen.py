@@ -10,7 +10,8 @@ Aufruf (im Projektordner):  python3 werkzeuge/texte_erzeugen.py
   „Seite NNN“ im Bild bestimmen die gedruckte Seite.
 
 Benötigt: pypdf (für beide Bücher) und Pillow (für MKK), außerdem macOS mit swiftc (für MKK).
-Ergebnis: quellen/_text/i-care-seiten.txt und quellen/_text/mkk-seiten.txt
+Ergebnis: quellen/_text/i-care-seiten.txt, i-care-kl-seiten.txt und mkk-seiten.txt
+- i-care Krankheitslehre (Kap. 12, S. 398–520): Textebene vorhanden, keine doppelten Seiten.
 """
 import hashlib
 import os
@@ -28,8 +29,10 @@ ICARE_PDF = os.path.join(QUELLEN, "01_Verdauung_i-care.pdf")
 ICARE_ERSTE_SEITE = 188
 MKK_PDF = os.path.join(QUELLEN, "02_Verdauung_MKK.pdf")
 MKK_ERSTE_SEITE = 343
+KL_PDF = os.path.join(QUELLEN, "03_Krankheitslehre_i-care.pdf")
+KL_ERSTE_SEITE = 398
 
-FUSSZEILEN = ("I care Anatomie", "Dieses Dokument ist nur", "Usage subject to")
+FUSSZEILEN = ("I care Anatomie", "I care Krankheitslehre", "Dieses Dokument ist nur", "Usage subject to")
 
 
 def icare():
@@ -45,6 +48,17 @@ def icare():
         zeilen = [z for z in text.splitlines() if not z.startswith(FUSSZEILEN)]
         teile.append(f"\n===== i-care S. {seite} (PDF-Seite {nr}) =====\n" + "\n".join(zeilen))
         seite += 1
+    return "".join(teile)
+
+
+def krankheitslehre():
+    """I care Krankheitslehre, Kap. 12: Textebene vorhanden, eine PDF-Seite = eine gedruckte Seite."""
+    import pypdf
+    leser = pypdf.PdfReader(KL_PDF)
+    teile = []
+    for nr, blatt in enumerate(leser.pages, start=1):
+        zeilen = [z for z in (blatt.extract_text() or "").splitlines() if not z.startswith(FUSSZEILEN)]
+        teile.append(f"\n===== i-care KL S. {KL_ERSTE_SEITE + nr - 1} (PDF-Seite {nr}) =====\n" + "\n".join(zeilen))
     return "".join(teile)
 
 
@@ -83,6 +97,10 @@ def main():
     with open(os.path.join(ZIEL, "i-care-seiten.txt"), "w", encoding="utf-8") as f:
         f.write(icare())
     print("i-care fertig")
+    if os.path.exists(KL_PDF):
+        with open(os.path.join(ZIEL, "i-care-kl-seiten.txt"), "w", encoding="utf-8") as f:
+            f.write(krankheitslehre())
+        print("i-care Krankheitslehre fertig")
     if sys.platform == "darwin":
         with open(os.path.join(ZIEL, "mkk-seiten.txt"), "w", encoding="utf-8") as f:
             f.write(mkk())

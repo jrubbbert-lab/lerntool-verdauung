@@ -24,7 +24,7 @@ APP = os.path.join(PROJEKT, "app")
 AUSGABE_OEFFENTLICH = os.environ.get("LT_AUSGABE") or os.path.join(PROJEKT, "docs", "index.html")
 AUSGABE_KURS = os.path.join(PROJEKT, "dist", "lerntool-verdauung-kurs.html")
 
-BUECHER = {"i-care": "I care Anatomie, Physiologie", "MKK": "Mensch Körper Krankheit"}
+BUECHER = {"i-care": "I care Anatomie, Physiologie", "MKK": "Mensch Körper Krankheit", "i-care KL": "I care Krankheitslehre"}
 
 # ---------------------------------------------------------------------------
 # Meldungen
@@ -86,7 +86,7 @@ RE_OPTION = re.compile(r"^-\s*\[( |x|X)\]\s+(.+)$")
 RE_PAAR = re.compile(r"^-\s+(.+?)\s*=>\s*(.+)$")
 RE_NUMMER = re.compile(r"^\d+\.\s+(.+)$")
 RE_PUNKT = re.compile(r"^-\s+(.+)$")
-RE_QUELLE = re.compile(r"^(i-care|MKK) S\. \d{3}(–\d{3})?(, \d{3}(–\d{3})?)*$")
+RE_QUELLE = re.compile(r"^(i-care KL|i-care|MKK) S\. \d{3}(–\d{3})?(, \d{3}(–\d{3})?)*$")
 
 
 # ---------------------------------------------------------------------------
@@ -194,7 +194,7 @@ def pruefe_quelle(abschnitt, pflicht=True):
     for t in teile:
         if not RE_QUELLE.match(t):
             fehler(abschnitt.ort("quelle"),
-                   f"Quelle „{t}“ hat nicht das Format „i-care S. 205“ oder „MKK S. 354–355“.")
+                   f"Quelle „{t}“ hat nicht das Format „i-care S. 205“, „i-care KL S. 474“ oder „MKK S. 354–355“.")
     return teile
 
 

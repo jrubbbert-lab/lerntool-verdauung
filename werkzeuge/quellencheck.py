@@ -45,7 +45,7 @@ def seiten_aus(quellen):
     """'i-care S. 205, 240' / 'MKK S. 354–355' → [(buch, seite), …]"""
     aus = []
     for q in quellen:
-        m = re.match(r"(i-care|MKK) S\. (.+)$", q)
+        m = re.match(r"(i-care KL|i-care|MKK) S\. (.+)$", q)
         if not m:
             continue
         for teil in m.group(2).split(","):

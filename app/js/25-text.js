@@ -44,7 +44,7 @@
   /** „Lies nach: I care Anatomie, Physiologie, S. 205“ */
   LT.quelleText = function (quellen) {
     return (quellen || []).map(function (q) {
-      var m = /^(i-care|MKK) (S\. .+)$/.exec(q);
+      var m = /^(i-care KL|i-care|MKK) (S\. .+)$/.exec(q);
       return m ? LT.D.buecher[m[1]] + ', ' + m[2] : q;
     }).join('; ');
   };

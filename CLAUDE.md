@@ -65,6 +65,7 @@ Planungsunterlagen: `planung/01_inhaltsuebersicht.md` (Buchseiten je Modul, Lüc
 - **Einzige fachliche Quelle: die Bücher in `quellen/`.** Nichts erfinden.
   - `i-care` = *I care Anatomie, Physiologie*, Thieme 2020, Kap. 9, S. 188–249. Der Text ist per OCR im PDF enthalten; einige Seiten sind doppelt gescannt.
   - `MKK` = *Mensch Körper Krankheit*, Kap. 17, S. 343–374. Das PDF besteht nur aus Bildern. Seitenmarken „Seite NNN“ stehen im Bild, Text per macOS-Vision-OCR lesbar (siehe `werkzeuge/`).
+  - `i-care KL` = *I care Krankheitslehre*, Thieme 2020, Kap. 12 „Verdauungssystem“, S. 398–520 (Datei `quellen/03_Krankheitslehre_i-care.pdf`). Textebene vorhanden, eine PDF-Seite = eine gedruckte Seite. Quelle der Krankheitsmodule. Zitierformat: `i-care KL S. 474`. Diabetes mellitus (dort S. 642 ff.) und Adipositas stehen **nicht** in diesem Kapitel.
 - **Immer Fachbegriffe verwenden, nicht die deutschen Begriffe** (Duodenum statt Zwölffingerdarm, Pankreas, Ösophagus, Chymus, Mukosa, Proteine, Resorption, Sphinkter …). Deutsche Begriffe stehen nur noch in Übersetzungsaufgaben und im Glossar. Ausnahmen, die deutsch bleiben: Magen, Leber, Dünndarm, Dickdarm, Gallenblase, Mundhöhle, Stuhl, Fette, Stärke. In Zuordnungen und Antwortoptionen wird der deutsche Begriff nicht in Klammern ergänzt (er würde die Lösung verraten). Beim ersten Auftreten in einem Modul steht der deutsche Begriff sonst in Klammern dahinter. Technisch wird das über `[[Begriff]]` + `inhalte/glossar.md` gelöst; die App ergänzt die Klammer automatisch. Ein Glossar ist in der App antippbar.
 - Jede Aufgabe speichert ihre Quelle (Buch + gedruckte Seite). Die Rückmeldung zeigt „Lies nach: [Buch], S. xx“.
 - Abbildungen **nur aus i-care** (MKK-Bilder tragen Wasserzeichen mit der E-Mail der Lehrkraft und werden nicht verwendet). Beschriftungen werden abgedeckt. Jede verwendete Abbildung steht in `inhalte/abbildungen.md` (Buch, Seite, Abbildungsnummer, Fremdquelle).
@@ -91,7 +92,8 @@ Nicht jedes Modul braucht jeden Aufgabentyp; nur fachlich sinnvolle Typen verwen
 
 Stand der Inhalte:
 - Das **MVP** umfasst die Module Nährstoffe, Magen und Verdauung der Nährstoffe.
-- **Diabetes, Hepatitis (Virusformen) und Adipositas (Ursachen/Therapie)** sind Lücken. Die Lehrkraft liefert Kapitel nach; bis dahin gelten diese Module als „in Vorbereitung“.
+- Alle Module der Blöcke 1–3 sind fertig. In Block 4 sind Morbus Crohn, Hepatitis, Leberzirrhose, Pankreatitis und Magenkarzinom fertig (Quelle: i-care KL).
+- **Diabetes und Adipositas** sind Lücken: Das Kapitel fehlt. Die Lehrkraft liefert es nach oder entscheidet, ob ihre eigenen Unterlagen (Ordner `Stoffwechselerkrankungen`) als Quelle dienen dürfen. Bis dahin „in Vorbereitung“.
 
 ## Aufgabentypen
 1. Karteikarten mit Leitner-System (5 Fächer)
