@@ -37,6 +37,13 @@
       [['w', 'weiblich (Praktikantin …)'], ['m', 'männlich (Praktikant …)'], ['n', 'neutral (Praktikant:in …)']].map(function (f) {
         return '<label><input type="radio" name="form" value="' + f[0] + '"' + (s.form === f[0] ? ' checked' : '') + '> ' + f[1] + '</label>';
       }).join('') + '</div></section>' +
+      (LT.E.testcode ? '<section class="karte stapel" aria-labelledby="lk-t"><h2 id="lk-t">Für Lehrkräfte: Testmodus</h2>' +
+        (s.testmodus ? '<p><b>Der Testmodus ist aktiv.</b> Alle Module sind freigeschaltet. XP und Awards werden normal gezählt.</p>' +
+          '<div><button class="btn" id="test-aus" type="button">Testmodus beenden</button></div>'
+          : '<p class="muted">Mit dem Code der Lehrkraft werden alle Module sofort freigeschaltet, ohne sie vorher bestehen zu müssen.</p>' +
+            '<div class="reihe"><label class="sr-only" for="test-code">Code</label><input id="test-code" type="password" autocomplete="off" placeholder="Code">' +
+            '<button class="btn" id="test-an" type="button">Testmodus starten</button></div><p id="test-meldung" class="klein" aria-live="polite"></p>') +
+        '</section>' : '') +
       '<section class="karte stapel" aria-labelledby="rs-t"><h2 id="rs-t">Neu anfangen</h2>' +
       '<p class="muted">Löscht deinen gesamten Fortschritt in diesem Browser. Eine gesicherte Datei bleibt erhalten.</p>' +
       '<div><button class="btn gefahr" id="reset" type="button">Fortschritt löschen</button></div></section>' +
@@ -49,6 +56,16 @@
     LT.$$('input[name=form]').forEach(function (r) {
       r.addEventListener('change', function () { LT.S.form = r.value; LT.speichern(); LT.kopfAktualisieren(); LT.ansage('Anrede geändert.'); });
     });
+    var an = LT.$('#test-an'), aus = LT.$('#test-aus');
+    if (an) {
+      var starten = function () {
+        if (LT.$('#test-code').value.trim() !== LT.E.testcode) { LT.$('#test-meldung').textContent = 'Der Code stimmt nicht.'; return; }
+        LT.S.testmodus = true; LT.speichern(); LT.ansage('Testmodus aktiv. Alle Module sind freigeschaltet.'); LT.gehe('/');
+      };
+      an.addEventListener('click', starten);
+      LT.$('#test-code').addEventListener('keydown', function (e) { if (e.key === 'Enter') starten(); });
+    }
+    if (aus) aus.addEventListener('click', function () { LT.S.testmodus = false; LT.speichern(); LT.ansage('Testmodus beendet.'); LT.navigieren(); });
     LT.$('#reset').addEventListener('click', function () {
       LT.dialog('Wirklich alles löschen?', '<p>Dein Rang, deine XP, Awards und Karteikarten-Fächer werden in diesem Browser gelöscht. Das kann nicht rückgängig gemacht werden.</p>', [
         { text: 'Abbrechen', aktion: function () {} },
@@ -121,6 +138,7 @@
       '<p class="muted">' + LT.zahl(s.xp) + ' XP</p></div>' +
       '<div style="text-align:right"><p class="eyebrow">Prüfcode</p><p class="pruefcode">' + LT.pruefcode() + '</p>' +
       '<p class="muted klein">Stand: ' + LT.datum(LT.iso()) + ', ' + LT.uhrzeit(LT.iso()) + ' Uhr</p></div></div>' +
+      (s.testmodus ? '<p class="hinweis nein"><b>Achtung:</b> In diesem Spielstand ist der Testmodus der Lehrkraft aktiv. Module konnten ohne Freischaltung bearbeitet werden.</p>' : '') +
       '<h2>Awards (' + erreichte.length + ')</h2>' +
       (erreichte.length ? '<table class="liste"><thead><tr><th>Award</th><th>erreicht am</th></tr></thead><tbody>' +
         erreichte.map(function (a) { return '<tr><td>' + esc(LT.awardName(a)) + '</td><td>' + LT.datum(s.awards[a.id]) + '</td></tr>'; }).join('') +

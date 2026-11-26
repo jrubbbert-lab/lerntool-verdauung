@@ -68,7 +68,7 @@ dialog .d-kopf{display:flex;justify-content:space-between;gap:12px;align-items:f
 
 /* Formulare */
 .feld{display:flex;flex-direction:column;gap:6px}
-select,input[type=text],textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;width:100%;min-height:44px}
+select,input[type=text],input[type=password],textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;width:100%;min-height:44px}
 textarea{min-height:200px;resize:vertical;line-height:1.55}
 .wahl{display:grid;gap:10px}
 .wahl label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:var(--surface-2);cursor:pointer}

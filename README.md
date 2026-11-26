@@ -376,6 +376,7 @@ Hier stellst du ein:
 - die Spieldauer von Quiz und Enzym-Spiel,
 - die XP je Aktion,
 - die Ränge in drei Formen (weiblich / männlich / neutral).
+- den Code für den Testmodus (`testcode:`). Mit ihm schaltest du unter „Mehr“ → „Für Lehrkräfte: Testmodus“ alle Module frei, ohne sie bestehen zu müssen. Am besten in einem eigenen Browser oder privaten Fenster testen, damit dein Test-Spielstand getrennt bleibt.
 
 ```markdown
 raenge:

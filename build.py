@@ -69,7 +69,7 @@ GLOSSAR = {"deutsch", "erklärung", "quelle"}
 AWARD = {"id", "name", "geheim", "regel", "bedingung", "fakt", "quelle", "form", "farbe1", "farbe2", "icon"}
 ABBILDUNG = {"datei", "buch", "seite", "abbildung", "titel", "fremdquelle", "verwendet", "bildnr"}
 EINSTELLUNGEN = {"bestehensgrenze", "modulcheck_aufgaben", "operator_bestehensgrenze", "quiz_sekunden",
-                 "enzym_sekunden", "xp", "raenge", "bloecke"}
+                 "enzym_sekunden", "xp", "raenge", "bloecke", "testcode"}
 
 # Regeln, die app/js/40-awards.js versteht (Name → Anzahl Parameter)
 AWARD_REGELN = {
@@ -321,6 +321,7 @@ def lies_einstellungen():
             e[s] = int(kopf.get(s))
         except ValueError:
             fehler(kopf.ort(s), f"„{s}:“ muss eine ganze Zahl sein.")
+    e["testcode"] = (kopf.get("testcode") or "").strip()
     e["xp"] = {p["links"]: int(p["rechts"]) for _, p, _ in liste(kopf, "xp", "paar")}
     e["raenge"] = []
     for _, p, z in liste(kopf, "raenge", "paar"):

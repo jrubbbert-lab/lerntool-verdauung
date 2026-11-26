@@ -29,7 +29,8 @@
       traktBest: 0,          // Bestzeit im Spiel „Durch den Verdauungstrakt“ in Zehntelsekunden (0 = noch nie geschafft)
       aprilscherz: false,
       gesichert: null,       // Zeitpunkt der letzten Sicherung als Datei
-      rangGesehen: 0         // höchste Rangstufe, deren Aufstieg schon angezeigt wurde
+      rangGesehen: 0,        // höchste Rangstufe, deren Aufstieg schon angezeigt wurde
+      testmodus: false       // Lehrkraft-Testmodus: alle Module freigeschaltet
     };
   }
 

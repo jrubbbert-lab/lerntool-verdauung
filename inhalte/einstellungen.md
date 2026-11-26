@@ -18,6 +18,11 @@ operator_bestehensgrenze: 60
 quiz_sekunden: 90
 enzym_sekunden: 60
 
+<!-- Code für den Testmodus der Lehrkraft (unter „Mehr“ → „Für Lehrkräfte“).
+     Im Testmodus sind alle Module sofort freigeschaltet. Der Code ist kein echter Schutz:
+     Wer den Quelltext liest, findet ihn. Leer lassen = Testmodus abgeschaltet. -->
+testcode: PEBK-Lehrkraft
+
 <!-- XP pro Aktion. Format:  - aktion => Punkte  (die Namen links nicht ändern) -->
 xp:
 - richtige_aufgabe => 10

@@ -85,7 +85,7 @@
   /** Block 1 ist immer offen. Jeder weitere öffnet sich, wenn alle VORHANDENEN Module
       (Status aktiv) des vorherigen Blocks bestanden sind. */
   LT.blockOffen = function (nr) {
-    if (nr <= 1) return true;
+    if (nr <= 1 || LT.S.testmodus) return true;
     if (!LT.blockOffen(nr - 1)) return false;
     return LT.moduleImBlock(nr - 1).every(function (m) { return m.status !== 'aktiv' || LT.bestanden(m.id); });
   };
@@ -99,6 +99,7 @@
   };
 
   LT.modulOffen = function (m) {
+    if (m.status === 'aktiv' && LT.S.testmodus) return true;
     return m.status === 'aktiv' && LT.blockOffen(m.block) && LT.fehlendeOrgane(m).length === 0;
   };
 

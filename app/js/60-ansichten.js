@@ -56,7 +56,8 @@
       '<a class="modus" href="#/fehler">' + icon('wiederholen') + '<div><b>Meine Fehler</b><span>' +
       (fehler ? fehler + ' Aufgabe' + (fehler === 1 ? '' : 'n') + ' zum Wiederholen' : 'Zurzeit nichts zu wiederholen') + '</span></div></a>' +
       '<a class="modus" href="#/quiz">' + icon('blitz') + '<div><b>Quiz auf Zeit</b><span>Freiwillig: Wie viele schaffst du in ' + LT.E.quiz_sekunden + ' Sekunden?</span></div></a>' +
-      '</section>';
+      '</section>' +
+      (LT.S.testmodus ? '<div class="hinweis gold reihe zw"><span><b>Testmodus:</b> Alle Module sind freigeschaltet.</span><a class="btn klein" href="#/mehr">Beenden</a></div>' : '');
     LT.E.bloecke.forEach(function (b) {
       var offen = LT.blockOffen(b.nr);
       html += '<section aria-labelledby="block-' + b.nr + '"><div class="block-kopf"><h2 id="block-' + b.nr + '">' +

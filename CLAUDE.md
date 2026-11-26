@@ -87,6 +87,7 @@ Planungsunterlagen: `planung/01_inhaltsuebersicht.md` (Buchseiten je Modul, Lüc
 Freischaltung:
 - Ein Block öffnet sich, wenn **alle vorhandenen** Module des vorherigen Blocks bestanden sind (≥ 80 %).
 - Eine Erkrankung öffnet sich erst, wenn ihr Organmodul bestanden ist.
+- **Testmodus für die Lehrkraft:** unter „Mehr“ → „Für Lehrkräfte: Testmodus“ mit dem Code aus `inhalte/einstellungen.md` (`testcode:`). Schaltet alle aktiven Module frei; XP und Awards zählen normal. Der Nachweis zeigt einen Warnhinweis, wenn der Testmodus aktiv ist. Der Code ist kein echter Schutz (steht im öffentlichen Quelltext).
 
 Nicht jedes Modul braucht jeden Aufgabentyp; nur fachlich sinnvolle Typen verwenden.
 
